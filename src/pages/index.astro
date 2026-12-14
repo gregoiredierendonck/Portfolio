@@ -1,86 +1,80 @@
 ---
-import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { site, about, competences, personnalite, formations, experiences } from '../data/site';
-import photo from '../assets/cv/photo.png';
+import {
+  site,
+  pitch,
+  about,
+  competences,
+  personnalite,
+  formations,
+  experiences,
+} from '../data/site';
 import signature from '../assets/cv/signature.svg';
-import bullet from '../assets/cv/bullet.svg';
 
-const og = await getImage({ src: photo, format: 'jpg', width: 418 });
+const gUrl = `url("${signature.src}")`;
 ---
 
-<Base image={og.src}>
-  <div class="page">
-    <header class="identity">
-      <div class="portrait">
-        <Image src={photo} alt={`Portrait de ${site.name}`} widths={[418]} sizes="22rem" loading="eager" />
-        <img class="signature" src={signature.src} width="77" height="67" alt="" />
-      </div>
+<Base>
+  <div class="page" style={`--g-url: ${gUrl}`}>
+    <a class="skip" href="#contenu">Aller au contenu</a>
 
-      <div class="side-content">
-        <h1 class="name">{site.name}</h1>
-
-        <ul class="coords">
-          <li>{site.city}</li>
-          <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <header class="topbar wrap">
+      <a class="brand" href="/" aria-label={`${site.name}, accueil`}>
+        <span class="g-mark brand-g" aria-hidden="true"></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-
-        <div class="actions">
-          <a class="button button--solid" href={site.cv} download>Télécharger mon CV (PDF)</a>
-          {
-            site.linkedin && (
-              <a class="button" href={site.linkedin} rel="me noopener" target="_blank">
-                Mon profil LinkedIn<span class="visually-hidden"> (nouvel onglet)</span>
-              </a>
-            )
-          }
-        </div>
-      </div>
+      </nav>
     </header>
 
-    <aside class="extra" aria-label="Personnalité et formations">
-      <div class="side-content">
-        <section aria-labelledby="personnalite">
-          <h2 id="personnalite" class="sub-title">Personnalité</h2>
-          <ul class="bullets">{personnalite.map((p) => <li>{p}</li>)}</ul>
-        </section>
-
-        <section aria-labelledby="formations">
-          <h2 id="formations" class="sub-title">Formations</h2>
-          <ul class="bullets">
+    <main id="contenu">
+      <!-- En-tête : le nom, et surtout le poste, en très grand -->
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <h1>
+            <span class="h-name">{site.name}</span>
+            <span class="h-role">
+              <span class="line"><span>Lead UX&#8202;/&#8202;UI</span></span>
+              <span class="line"><span>designer</span></span>
+            </span>
+          </h1>
+          <p class="pitch">{pitch}</p>
+          <div class="ctas">
+            <a class="button button--solid" href={site.cv} download>Télécharger mon CV</a>
+            <a class="button" href="#contact">Me contacter</a>
             {
-              formations.map((f) => (
-                <li>
-                  {f.school}
-                  {f.detail && ` (${f.detail})`} – {f.place} – {f.diploma}
-                </li>
-              ))
+              site.linkedin && (
+                <a class="button" href={site.linkedin} target="_blank" rel="me noopener">
+                  LinkedIn<span class="visually-hidden"> (nouvel onglet)</span>
+                </a>
+              )
             }
-          </ul>
-        </section>
-      </div>
-    </aside>
-
-    <footer class="footer">
-      <p>
-        {site.name}, {site.role}. <a href={`mailto:${site.email}`}>Me contacter</a>
-      </p>
-    </footer>
-
-    <main class="main">
-      <section class="block" aria-labelledby="poste">
-        <h2 id="poste" class="section-title">{site.role}</h2>
-        <div class="about">{about.map((p) => <p>{p}</p>)}</div>
+          </div>
+        </div>
+        <span class="g-mark hero-g" aria-hidden="true"></span>
       </section>
 
-      <section class="block" aria-labelledby="competences">
-        <h2 id="competences" class="section-title">Compétences</h2>
-        <ul class="skills">
+      <!-- Présentation -->
+      <section class="about wrap" aria-labelledby="about-title">
+        <h2 id="about-title" class="section-title">En quelques mots</h2>
+        <div class="about-text">
+          {about.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
+        </div>
+      </section>
+
+      <!-- Compétences -->
+      <section class="skills wrap" id="competences" aria-labelledby="skills-title">
+        <h2 id="skills-title" class="section-title">Compétences</h2>
+        <ul class="skill-list">
           {
             competences.map((c) => (
               <li>
-                <span class="skill-title">{c.title}</span>
+                <span class="g-mark skill-g" aria-hidden="true" />
+                <span class="skill-name">{c.title}</span>
                 {c.detail && <span class="skill-detail">{c.detail}</span>}
               </li>
             ))
@@ -88,34 +82,47 @@ const og = await getImage({ src: photo, format: 'jpg', width: 418 });
         </ul>
       </section>
 
-      <section class="block" aria-labelledby="experience">
-        <h2 id="experience" class="section-title">Expérience professionnelle</h2>
-        <ol class="timeline">
+      <!-- Parcours -->
+      <section class="career wrap" id="parcours" aria-labelledby="career-title">
+        <h2 id="career-title" class="section-title">Parcours</h2>
+        <ol class="career-list">
           {
-            experiences.map((e, i) => (
-              <li class="exp">
-                <div class="rail">
+            experiences.map((e) => (
+              <li class="job">
+                <p class="job-years">
                   {e.start ? (
-                    <p class="years">
-                      <span class="visually-hidden">De {e.start} à </span>
-                      <span>{e.end}</span>
-                      <span aria-hidden="true">{e.start}</span>
-                    </p>
+                    <>
+                      <span class="visually-hidden">De </span>
+                      {e.start}
+                      <span aria-hidden="true">–</span>
+                      <span class="visually-hidden"> à </span>
+                      {e.end}
+                    </>
                   ) : (
-                    <img class="dot" src={bullet.src} width="7" height="16" alt="" />
+                    <span class="job-ongoing">En parallèle</span>
                   )}
-                  {i < experiences.length - 1 && <span class="line" />}
-                </div>
-                <div class="exp-body">
-                  <h3 class="exp-title">
+                </p>
+                <div class="job-main">
+                  <h3 class="job-title">
                     {e.title}
-                    {e.titleNote && <span class="exp-title-note"> ({e.titleNote})</span>}
+                    {e.titleNote && <span class="job-title-note"> ({e.titleNote})</span>}
                   </h3>
-                  <p>
-                    {e.company} ({e.place})
+                  <p class="job-company">
+                    {e.company}, {e.place}
+                    {e.note && <span class="job-note"> ({e.note.toLowerCase()})</span>}
                   </p>
-                  {e.note && <p class="exp-note">{e.note}</p>}
-                  {e.tasks && <ul class="bullets tasks">{e.tasks.map((t) => <li>{t}</li>)}</ul>}
+                  {e.tasks && (
+                    <details class="job-tasks">
+                      <summary>
+                        {e.tasks.length > 1 ? `Voir les ${e.tasks.length} missions` : 'Voir la mission'}
+                      </summary>
+                      <ul>
+                        {e.tasks.map((t) => (
+                          <li>{t}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                 </div>
               </li>
             ))
@@ -123,236 +130,538 @@ const og = await getImage({ src: photo, format: 'jpg', width: 418 });
         </ol>
       </section>
 
+      <!-- Personnalité et formations -->
+      <section class="traits wrap" aria-label="Personnalité et formations">
+        <div>
+          <h2 class="section-title">Personnalité</h2>
+          <ul class="trait-list">{personnalite.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <div>
+          <h2 class="section-title">Formations</h2>
+          <ul class="trait-list">
+            {
+              formations.map((f) => (
+                <li>
+                  <strong>{f.diploma}</strong>
+                  <span>
+                    {f.school}
+                    {f.detail && ` (${f.detail})`}, {f.place}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
     </main>
+
+    <!-- Contact : bloc bleu foncé, le « G. » en filigrane -->
+    <footer class="contact" id="contact">
+      <span class="g-mark contact-g" aria-hidden="true"></span>
+      <div class="wrap contact-inner">
+        <h2 class="contact-title">Discutons de votre projet</h2>
+        <a class="contact-mail" href={`mailto:${site.email}`}>
+          {site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}
+        </a>
+        <ul class="contact-links">
+          <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
+          <li><a href={site.cv} download>Télécharger mon CV (PDF)</a></li>
+          {
+            site.linkedin && (
+              <li>
+                <a href={site.linkedin} target="_blank" rel="me noopener">
+                  LinkedIn<span class="visually-hidden"> (nouvel onglet)</span>
+                </a>
+              </li>
+            )
+          }
+        </ul>
+        <p class="contact-foot">{site.name}, {site.role}, {site.city}</p>
+      </div>
+    </footer>
   </div>
 </Base>
 
 <style>
-  /* Mobile : identité, contenu principal, puis personnalité et formations.
-     Ordinateur : colonne « Light » à gauche (comme sur le CV), contenu à droite. */
-  .page {
-    display: grid;
-    grid-template-areas: 'identity' 'main' 'extra' 'footer';
-    min-height: 100vh;
-  }
-
-  .identity { grid-area: identity; background: var(--light); }
-  .main { grid-area: main; }
-  .extra { grid-area: extra; background: var(--light); padding-bottom: 3rem; }
-
-  @media (min-width: 56rem) {
-    .page {
-      grid-template-columns: var(--sidebar) minmax(0, 1fr);
-      grid-template-rows: auto 1fr auto;
-      grid-template-areas: 'identity main' 'extra main' 'extra footer';
-      background: linear-gradient(to right, var(--light) var(--sidebar), var(--white) var(--sidebar));
-    }
-    .identity { position: relative; z-index: 1; }
-    .extra { padding-top: 1.75rem; }
-  }
-
-  .portrait {
+  /* ---------- Barre du haut ---------- */
+  .topbar {
     position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.25rem;
   }
 
-  .portrait img:first-child {
-    width: 100%;
-    aspect-ratio: 209 / 212;
-    object-fit: cover;
+  .brand-g {
+    width: 2.6rem;
   }
 
-  @media (max-width: 55.99rem) {
-    .portrait img:first-child {
-      max-height: 26rem;
-      object-position: 50% 30%;
-    }
-  }
-
-  /* Le « G. » chevauche le bas de la photo, comme sur le CV (left 159/209, top 171/212) */
-  .signature {
-    position: absolute;
-    right: 1rem;
-    top: calc(100% - 2.6rem);
-    width: 5.5rem;
-    height: auto;
-  }
-
-  @media (min-width: 56rem) {
-    .signature {
-      right: auto;
-      left: 76%;
-      width: clamp(4.5rem, 30%, 6.5rem);
-    }
-  }
-
-  .side-content {
-    display: grid;
-    gap: 1.75rem;
-    padding: 1.75rem clamp(1.5rem, 2.5vw, 2rem) 0;
-  }
-
-  .identity .side-content {
-    padding-bottom: 2.5rem;
-  }
-
-  @media (min-width: 56rem) {
-    .identity .side-content {
-      padding-bottom: 0;
-    }
-  }
-
-  .name {
-    font-size: 1.9rem;
-    font-weight: 600;
-    line-height: 1.1;
-    text-transform: uppercase;
-    max-width: 10ch;
-  }
-
-  .coords {
+  .topbar ul {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.25rem);
     list-style: none;
     padding: 0;
-    display: grid;
-    gap: 0.15rem;
-    margin-top: -0.75rem;
   }
 
-  .coords a {
+  .topbar a:not(.brand) {
+    font-weight: 500;
     text-decoration: none;
-    overflow-wrap: anywhere;
+    padding-block: 0.4rem;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 0.25s;
   }
 
-  .coords a:hover {
-    text-decoration: underline;
+  .topbar a:not(.brand):hover {
+    background-size: 100% 1.5px;
   }
 
-  .actions {
+  /* ---------- En-tête ---------- */
+  .hero {
+    --role: clamp(3.25rem, 13.5vw, 9.5rem);
+    position: relative;
+    overflow-x: clip;
+    padding-block: clamp(3rem, 9vw, 6.5rem) clamp(3rem, 10vw, 8rem);
+  }
+
+  @media (min-width: 56rem) {
+    .hero {
+      padding-bottom: clamp(8rem, 14vw, 13rem);
+    }
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 {
     display: grid;
-    gap: 0.6rem;
-    justify-items: start;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
   }
 
-  .extra .bullets {
-    font-size: 0.975rem;
+  .h-name {
+    font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  /* Contenu principal */
-  .main {
-    padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 2rem;
-    max-width: 52rem;
+  .h-role {
     display: grid;
-    gap: clamp(2.75rem, 6vw, 3.75rem);
-    align-content: start;
+    font-size: var(--role);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
   }
 
+  /* Chaque ligne du poste monte depuis un masque, l'une après l'autre */
+  .h-role .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+
+  .h-role .line > span {
+    display: inline-block;
+    animation: rise-line 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .h-role .line:nth-child(1) > span { animation-delay: 0.12s; }
+  .h-role .line:nth-child(2) > span { animation-delay: 0.24s; }
+
+  .pitch {
+    margin-top: clamp(2rem, 5vw, 3.25rem);
+    max-width: 30rem;
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both;
+  }
+
+  .ctas {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s both;
+  }
+
+  /* Le grand « G. » bleu foncé : à droite, à côté de « designer », débordant de l'écran */
+  .hero-g {
+    color: var(--navy);
+    position: relative;
+    width: min(72vw, 22rem);
+    margin: 1rem -8vw 0 auto;
+    animation: g-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  }
+
+  @media (min-width: 56rem) {
+    .hero-g {
+      position: absolute;
+      margin: 0;
+      right: -4vw;
+      /* aligné sur la seconde ligne du poste */
+      top: calc(clamp(3rem, 9vw, 6.5rem) + clamp(1.4rem, 3.2vw, 2.4rem) * 1.1 + clamp(0.75rem, 2vw, 1.5rem) + var(--role) * 1.0);
+      width: min(42vw, 38rem);
+    }
+  }
+
+  /* Au défilement, le « G. » tourne légèrement (navigateurs compatibles) */
+  @supports (animation-timeline: scroll()) {
+    .hero-g {
+      animation:
+        g-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both,
+        g-scroll linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 90vh;
+    }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes rise-line {
+    from { transform: translateY(105%); }
+    to { transform: none; }
+  }
+
+  @keyframes g-in {
+    from { opacity: 0; transform: rotate(-28deg) scale(0.8); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes g-scroll {
+    from { rotate: 0deg; translate: 0 0; }
+    to { rotate: 22deg; translate: 0 6rem; }
+  }
+
+  /* ---------- Présentation ---------- */
   .about {
     display: grid;
-    gap: 1rem;
-    color: var(--middle);
-    font-size: 1.15rem;
-    line-height: 1.55;
-    max-width: 38em;
+    gap: 1.5rem;
+    padding-block: clamp(3rem, 8vw, 6rem);
+    border-top: 1.5px solid var(--navy);
   }
 
+  @media (min-width: 56rem) {
+    .about {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  .about-text {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 44rem;
+  }
+
+  .about-text p {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+  }
+
+  .about-text .lead {
+    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--navy);
+  }
+
+  /* ---------- Compétences ---------- */
   .skills {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(3rem, 8vw, 6rem);
+    border-top: 1.5px solid var(--navy);
+  }
+
+  @media (min-width: 56rem) {
+    .skills {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  .skill-list {
     list-style: none;
     padding: 0;
-    display: grid;
-    gap: 0.75rem 1rem;
   }
 
-  @media (min-width: 40rem) {
-    .skills {
+  .skill-list li {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid rgba(38, 50, 112, 0.25);
+    transition: padding-left 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .skill-list li:first-child {
+    padding-top: 0;
+  }
+
+  .skill-name {
+    font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  .skill-detail {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+
+  /* Au survol, un petit « G. » apparaît devant la compétence */
+  .skill-g {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1.9rem;
+    opacity: 0;
+    transform: translate(-0.75rem, -50%) rotate(-30deg);
+    transition: opacity 0.25s, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .skill-list li:first-child .skill-g {
+    top: calc(50% - 0.55rem);
+  }
+
+  @media (hover: hover) {
+    .skill-list li:hover {
+      padding-left: 2.75rem;
+    }
+    .skill-list li:hover .skill-g {
+      opacity: 1;
+      transform: translate(0, -50%) rotate(0deg);
+    }
+  }
+
+  /* ---------- Parcours ---------- */
+  .career {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(3rem, 8vw, 6rem);
+    border-top: 1.5px solid var(--navy);
+  }
+
+  @media (min-width: 56rem) {
+    .career {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  .career-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .job {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid rgba(38, 50, 112, 0.25);
+  }
+
+  .job:first-child {
+    padding-top: 0;
+  }
+
+  .job-years {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.2rem;
+  }
+
+  .job-ongoing {
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .job-title {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .job-title-note {
+    font-weight: 400;
+  }
+
+  .job-company {
+    color: var(--ink-soft);
+  }
+
+  .job-tasks {
+    margin-top: 0.75rem;
+  }
+
+  .job-tasks summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    list-style: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .job-tasks summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .job-tasks summary::after {
+    content: '+';
+    display: inline-grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: transform 0.25s;
+  }
+
+  .job-tasks[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .job-tasks ul {
+    margin-top: 0.9rem;
+    padding-left: 1.15em;
+    display: grid;
+    gap: 0.5rem;
+    max-width: 44rem;
+    color: var(--ink-soft);
+  }
+
+  .job-tasks[open] ul {
+    animation: rise 0.35s ease-out both;
+  }
+
+  @media (max-width: 34rem) {
+    .job {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+
+  /* ---------- Personnalité et formations ---------- */
+  .traits {
+    display: grid;
+    gap: 3rem;
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(4rem, 10vw, 7rem);
+    border-top: 1.5px solid var(--navy);
+  }
+
+  @media (min-width: 48rem) {
+    .traits {
       grid-template-columns: 1fr 1fr;
     }
   }
 
-  .skills li {
-    align-content: start;
-    padding: 0.9rem 1.1rem;
-    background: var(--light);
-    border-radius: 0.6rem;
-    display: grid;
-    gap: 0.15rem;
-  }
-
-  .skill-title {
-    font-weight: 600;
-  }
-
-  .skill-detail {
-    font-size: 0.95rem;
-  }
-
-  /* Frise chronologique */
-  .timeline {
+  .trait-list {
     list-style: none;
     padding: 0;
-  }
-
-  .exp {
+    margin-top: 1.25rem;
     display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr);
     gap: 0.9rem;
   }
 
-  .rail {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .years {
+  .trait-list li {
     display: grid;
-    text-align: center;
-    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+
+  .trait-list strong {
+    font-weight: 600;
+  }
+
+  .trait-list span {
+    color: var(--ink-soft);
     font-size: 1rem;
-    line-height: 1.35;
-    padding-bottom: 0.3rem;
   }
 
-  .dot {
-    width: 0.65rem;
-    height: auto;
-  }
-
-  .line {
-    flex: 1;
-    width: 1px;
-    min-height: 0.75rem;
+  /* ---------- Contact ---------- */
+  .contact {
+    position: relative;
+    overflow: hidden;
     background: var(--navy);
+    color: var(--light);
+    padding-block: clamp(4rem, 10vw, 7.5rem) 2rem;
   }
 
-  .exp-body {
-    padding-bottom: 1.6rem;
+  .contact-g {
+    position: absolute;
+    right: -6vw;
+    bottom: -4vw;
+    width: min(70vw, 44rem);
+    color: #34417f;
   }
 
-  .exp-title {
-    font-size: 1.125rem;
+  .contact-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-title {
+    font-size: clamp(1.35rem, 2.6vw, 2rem);
+    font-weight: 500;
+  }
+
+  .contact-mail {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: clamp(1.7rem, 5.4vw, 4.5rem);
     font-weight: 700;
-    line-height: 1.35;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat;
+    padding-bottom: 0.1em;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  .exp-title-note {
-    font-weight: 400;
-    font-size: 1rem;
+  .contact-mail:hover {
+    background-size: 100% 3px;
+    color: var(--white);
   }
 
-  .exp-note {
-    color: var(--middle);
+  .contact-links {
+    list-style: none;
+    padding: 0;
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    font-size: 1.2rem;
   }
 
-  .tasks {
-    margin-top: 0.7rem;
+  .contact-links a:hover {
+    color: var(--white);
   }
 
-  .footer {
-    grid-area: footer;
-    margin: 0 var(--gutter);
-    padding-block: 1.5rem 2rem;
-    max-width: calc(52rem - 2 * var(--gutter));
-    border-top: 1px solid var(--light);
+  .contact-foot {
+    margin-top: clamp(4rem, 10vw, 6rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid #3d4a88;
     font-size: 0.9rem;
-    color: var(--middle);
+    color: #b4bbdb;
   }
 </style>

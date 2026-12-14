@@ -3,7 +3,7 @@
 
 export const site = {
   name: 'Grégoire Dierendonck',
-  role: 'Head of Product Design',
+  role: 'Lead UX / UI designer',
   city: 'Lille, France',
   url: 'https://www.gregoiredierendonck.fr',
   email: 'bonjour@gregoiredierendonck.fr',
@@ -14,10 +14,14 @@ export const site = {
   linkedin: '',
   cv: '/gregoiredierendonck-cv.pdf',
   description:
-    'Grégoire Dierendonck, Head of Product Design à Lille : UX research, UX design, direction artistique et management d’équipes design.',
+    'Grégoire Dierendonck, Lead UX / UI designer à Lille : UX research, UX design, direction artistique et management d’équipes design.',
   // Passer à true pour réafficher les études de cas (src/content/projets/).
   showProjects: false,
 };
+
+// Accroche affichée sous le titre, en haut de page.
+export const pitch =
+  'J’étudie le comportement des utilisateurs depuis plus de 10 ans pour concevoir des solutions digitales au plus proche de leurs attentes.';
 
 export const about = [
   'Depuis plus de 10 ans, j’étudie le comportement des utilisateurs sur des solutions digitales et mets en pratique ma connaissance approfondie du domaine et des tendances actuelles afin de leur proposer des solutions modernes au plus proche de leurs attentes et de leurs besoins.',

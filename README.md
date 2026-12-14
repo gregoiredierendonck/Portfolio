@@ -32,13 +32,14 @@ Réglage à faire une seule fois sur GitHub : **Settings › Pages › Build and
 
 ## Où modifier quoi
 
-Le site est une page unique qui reprend le CV Figma « CV-2026 ».
+Le site est une page unique. Sa direction artistique s'inspire du CV Figma « CV-2026 » : police Outfit,
+bleus du CV et le « G. » de signature utilisé comme élément graphique.
 
 | Je veux modifier…                                        | Fichier                             |
 | -------------------------------------------------------- | ----------------------------------- |
-| Poste, présentation, compétences, parcours, formations   | `src/data/site.ts`                  |
+| Poste, accroche, présentation, compétences, parcours     | `src/data/site.ts`                  |
 | Coordonnées, lien LinkedIn                               | `src/data/site.ts` (objet `site`)   |
-| Ma photo, le « G. » de signature                         | `src/assets/cv/`                    |
+| Le « G. » de signature                                   | `src/assets/cv/signature.svg`       |
 | Mon CV en PDF                                            | `public/gregoiredierendonck-cv.pdf` |
 | Les couleurs et la typographie (Outfit)                  | `src/styles/global.css`             |
 | La mise en page                                          | `src/pages/index.astro`             |
