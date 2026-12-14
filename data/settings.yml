@@ -1,9 +1,0 @@
-site:
-  title: "Grégoire Dierendonck"
-  i18n: fr
-  url: http://www.gregoiredierendonck.fr/
-  domain: www.gregoiredierendonck.fr/
-  author: Grégoire Dierendonck
-  email: "bonjour@gregoiredierendonck.fr"
-  logo: "gregoiredierendonck-logo.svg"
-  cvpath: "assets/downloads/gregoiredierendonck-cv.pdf"

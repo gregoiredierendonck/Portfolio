@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page introuvable">
+  <section class="wrap nf">
+    <p class="code">404</p>
+    <h1>Cette page n’existe pas ou n’existe plus.</h1>
+    <p>Le site a été entièrement refait : l’adresse que vous avez suivie a peut-être changé.</p>
+    <p><a class="button button--solid" href="/">Retourner à l’accueil</a></p>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-block: clamp(4rem, 12vw, 8rem) 0;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .code {
+    color: var(--redline);
+    font-weight: 700;
+    font-size: var(--step-2);
+  }
+  h1 {
+    font-size: var(--step-4);
+    max-width: 16em;
+  }
+</style>
