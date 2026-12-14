@@ -1,9 +1,11 @@
-// Tous les textes du site. Ils reprennent le CV Figma « CV-2026 ».
+// Tous les textes du site, repris du CV « Lead UX / UI design - UX Strategist ».
 // Modifie ce fichier pour mettre à jour ton poste, tes compétences ou ton parcours.
 
 export const site = {
   name: 'Grégoire Dierendonck',
   role: 'Lead UX / UI designer',
+  tagline: 'UX Strategist',
+  experience: '20 ans d’expérience',
   city: 'Lille, France',
   url: 'https://www.gregoiredierendonck.fr',
   email: 'bonjour@gregoiredierendonck.fr',
@@ -14,27 +16,177 @@ export const site = {
   linkedin: '',
   cv: '/gregoiredierendonck-cv.pdf',
   description:
-    'Grégoire Dierendonck, Lead UX / UI designer à Lille : UX research, UX design, direction artistique et management d’équipes design.',
+    'Grégoire Dierendonck, Lead UX / UI designer et UX Strategist à Lille : stratégie UX/UI, UX research, UX et UI design, management d’équipes design.',
   // Passer à true pour réafficher les études de cas (src/content/projets/).
   showProjects: false,
 };
 
-// Accroche affichée sous le titre, en haut de page.
+// Accroche affichée en haut de page.
 export const pitch =
-  'J’étudie le comportement des utilisateurs depuis plus de 10 ans pour concevoir des solutions digitales au plus proche de leurs attentes.';
+  'J’étudie le comportement des utilisateurs depuis plus de 13 ans pour concevoir des solutions digitales au plus proche de leurs attentes.';
 
+// Section « À propos »
 export const about = [
-  'Depuis plus de 10 ans, j’étudie le comportement des utilisateurs sur des solutions digitales et mets en pratique ma connaissance approfondie du domaine et des tendances actuelles afin de leur proposer des solutions modernes au plus proche de leurs attentes et de leurs besoins.',
+  'Depuis plus de 13 ans, j’étudie le comportement des utilisateurs sur des solutions digitales et mets en pratique ma connaissance approfondie du domaine et des tendances actuelles afin de leur proposer des solutions modernes au plus proche de leurs attentes et de leurs besoins.',
   'Empathique et profondément attaché aux échanges humains, je manage, forme et accompagne les équipes avec qui je travaille dans un objectif d’évolution constante et de responsabilisation au quotidien.',
 ];
 
+// Les quatre grandes expertises (liste en grand, avec effet au survol)
+export const expertises = [
+  { title: 'Stratégie UX / UI', text: 'Conseil et accompagnement en stratégie UX/UI d’entreprise' },
+  { title: 'UX research', text: '13 années d’expérience en UX research qualitative et quantitative' },
+  { title: 'UX & UI design', text: 'Expert conception digitale, ergonomie, accessibilité, design system' },
+  {
+    title: 'Lead & management',
+    text: '8 années d’expérience en management d’équipes, jusqu’à 5 personnes (+ externes)',
+  },
+];
+
+// Références clients. `logo` : chemin d'un fichier placé dans public/logos/
+// (par ex. '/logos/promod.svg'). Sans logo, un carré gris s'affiche à la place.
+export const references: { name: string; logo?: string }[] = [
+  { name: 'L’Assurance Maladie' },
+  { name: 'Promod' },
+  { name: 'Thales' },
+  { name: 'Decathlon' },
+  { name: 'Cofidis' },
+];
+
 export const competences = [
-  { title: 'UX Research', detail: 'méthodologie, facilitation, analyse…' },
-  { title: 'UX Design', detail: 'conception d’interfaces, parcours utilisateurs, workflow…' },
-  { title: 'Direction artistique & UI design' },
-  { title: 'Relationnel client' },
-  { title: 'Management d’équipe' },
-  { title: 'Formateur professionnel et étudiant', detail: 'UX, UI, design' },
+  {
+    group: 'UX design',
+    items: [
+      'Conseil & design de méthodologies',
+      'Cadrage, planification, suivi des opérations',
+      'Recherche qualitative & quantitative',
+      'Cartographies UX',
+      'Animation d’ateliers, de tests utilisateurs, de focus groups, de tris de cartes, de Design Sprints…',
+    ],
+  },
+  {
+    group: 'UI design',
+    items: [
+      'Expert conception UX / UI',
+      'Création et maintenance de design systems',
+      'Expert ergonomie & accessibilité',
+      'Capacité certaine à simplifier des interfaces complexes',
+      'Appétence forte pour le design : veille continuelle et goût affirmé',
+    ],
+  },
+  {
+    group: 'Outils',
+    items: [
+      'Figma (niveau expert & formateur)',
+      'Outils IA : Claude, n8n, Lovable, Midjourney…',
+      'Miro, FigJam, Maze…',
+      'Jira, Trello, Asana, Confluence…',
+    ],
+  },
+  { group: 'Méthodologie', items: ['Design Thinking', 'Méthodes agiles'] },
+  {
+    group: 'Et aussi',
+    items: [
+      'Expert accessibilité',
+      'Ergonomie digitale',
+      'Formateur étudiant et professionnel (UX research, UX & UI design)',
+    ],
+  },
+  { group: 'Langues', items: ['Anglais (très bon niveau)'] },
+];
+
+// Parcours, du plus récent au plus ancien.
+export const experiences: {
+  title: string;
+  company: string;
+  place: string;
+  start: string;
+  end: string;
+  context: string;
+  tasks: string[];
+}[] = [
+  {
+    title: 'Lead UX/UI designer',
+    company: 'Wexperience',
+    place: 'Lille',
+    start: '01/2017',
+    end: '09/2026',
+    context:
+      'Lead UX/UI et associé de l’agence d’ergonomie digitale. Accompagnement de structures très variées (Retail : Promod, La Redoute, Damart… / Assurance : GFM, MMA, April… / Banque : Oney, Cofidis… / BtoB : Saint-Gobain, Thales, Manorga… / Public : Assurance Maladie, La Poste…).',
+    tasks: [
+      'Conseil en stratégie UX/UI',
+      'Chiffrage, planification, organisation et suivi des projets',
+      'Lead UX research : design de méthodologies, organisation, animation, analyse et restitution des études qualitatives et quantitatives. Expert tests utilisateurs, ateliers divers, focus groups…',
+      'Lead UX design : conception d’interfaces adaptées au besoin, capacité certaine à simplifier des interfaces complexes',
+      'Lead UI design : expertise ergonomie & accessibilité, création et maintenance de design systems',
+      'Management : accompagnement, organisation et formation des équipes jusqu’à 5 personnes + externes',
+      'Bonne compréhension des enjeux de branding et de direction artistique, et capacité à concevoir des expériences UX/UI en cohérence avec ces contraintes créatives',
+    ],
+  },
+  {
+    title: 'UX/UI designer',
+    company: 'Dalt',
+    place: 'Lille',
+    start: '07/2014',
+    end: '09/2016',
+    context:
+      'Création du pôle UX/UI design de l’agence, sensibilisation des équipes à l’importance de l’expérience utilisateur dans les processus de création.',
+    tasks: [
+      'Mise en place et suivi d’études UX quantitatives et de tests A/B',
+      'Audits UX',
+      'Conception d’interfaces',
+      'Lien entre les équipes marketing, développement et design',
+    ],
+  },
+  {
+    title: 'DA digital',
+    company: 'vE&K',
+    place: 'Düsseldorf, Allemagne',
+    start: '04/2012',
+    end: '07/2014',
+    context: 'Design UI des projets de l’agence.',
+    tasks: ['Conception et design UI', 'Direction artistique', 'Développement front HTML / CSS / JS'],
+  },
+  {
+    title: 'Directeur artistique digital',
+    company: 'Sanofi',
+    place: 'Paris',
+    start: '04/2011',
+    end: '04/2012',
+    context: 'Direction artistique digitale de sites et d’applications BtoB et BtoC.',
+    tasks: [
+      'Conception et design de l’intranet interne',
+      'Conception et design de sites corporate',
+      'Conception et design d’applications natives BtoB et BtoC',
+      'Création et maintenance de design systems',
+    ],
+  },
+  {
+    title: 'Fondateur associé & DA digital',
+    company: 'Le Fauteuil',
+    place: 'Paris',
+    start: '09/2009',
+    end: '04/2011',
+    context: 'Co-créateur de l’agence de création de solutions digitales.',
+    tasks: [
+      'Développement et animation commerciale',
+      'Direction artistique des projets de l’agence (SNCF, Pierre & Vacances, Le Parisien…)',
+      'Développement front-end HTML / CSS / JS',
+    ],
+  },
+  {
+    title: 'DA print (packaging)',
+    company: 'CRC',
+    place: 'Paris',
+    start: '06/2007',
+    end: '08/2009',
+    context: 'Design packaging.',
+    tasks: ['Design packaging (Mamie Nova, Lu, Paul, Monoprix, Mars, BN…)'],
+  },
+];
+
+export const formations = [
+  { title: 'Diplôme de concepteur graphique', detail: 'EPSAA', year: '2007' },
+  { title: 'Accessibilité numérique', year: '2023' },
 ];
 
 export const personnalite = [
@@ -43,79 +195,19 @@ export const personnalite = [
   'Convaincu mais amoureux du challenge',
 ];
 
-export const formations = [
+// Section « À côté » (side projects du CV)
+export const aCote = [
   {
-    school: 'EPSAA',
-    detail: 'École public supérieur d’arts appliqués de la Mairie de Paris',
-    place: 'Paris',
-    diploma: 'Diplôme de concepteur graphique',
+    title: 'Formateur étudiant',
+    text: 'Depuis 2016. Formations UX research, UX & UI design, Figma, direction artistique digitale. Efficom Lille, ISCOM Lille, La Catho.',
   },
   {
-    school: 'Saint-Luc',
-    place: 'Tournai, Belgique',
-    diploma: 'Bac STI option Illustration',
+    title: 'Formateur professionnel',
+    text: 'Depuis 2022. Formations tests utilisateurs, ergonomie digitale & accessibilité, Figma avancé. Oney, Cofidis, Boulanger, indépendants.',
   },
-];
-
-// Parcours, du plus récent au plus ancien.
-// `start`/`end` : années affichées dans la frise. Sans dates, l'expérience
-// apparaît comme une activité menée en parallèle (puce sur la frise).
-export const experiences: {
-  title: string;
-  titleNote?: string;
-  company: string;
-  place: string;
-  start?: string;
-  end?: string;
-  note?: string;
-  tasks?: string[];
-}[] = [
+  { title: 'Veille constante', text: 'IA, research, UI, UX, design et tendances graphiques.' },
   {
-    title: 'Lead UX/UI designer & researcher',
-    company: 'Wexperience',
-    place: 'Lille, France',
-    start: '2016',
-    end: '2026',
-    tasks: [
-      'Participation aux décisions stratégiques de l’entreprise (stratégie de développement, politique commerciale et de communication, organisation des équipes de production…)',
-      'Management et formation des équipes UX research, UX design et UI design (6 personnes), gestion des équipes externes (freelance, régie)',
-      'Design des méthodologies, préparation, modération et analyse d’études centrées utilisateurs qualitatives (tests utilisateurs, focus group, ateliers de co-conception, tri de cartes…) et quantitatives',
-      'Conception poussée d’interfaces et de solutions',
-      'Gestion de projet et accompagnement clients',
-      'Chiffrage, préparation et défense d’appels d’offres',
-    ],
-  },
-  {
-    title: 'Formateur UX design / research',
-    company: 'Indépendant',
-    place: 'Lille, France',
-    note: 'Missions temporaires récurrentes',
-    tasks: [
-      'Formations professionnelles et étudiantes diverses (tests utilisateurs avancés, Figma avancé, ergonomie et accessibilité, direction artistique digitale, introduction à l’UX design…)',
-    ],
-  },
-  { title: 'UX Designer', company: 'Dalt', place: 'Lille, France', start: '2014', end: '2016' },
-  {
-    title: 'DA digital / Front-end developer',
-    company: 'vE&K',
-    place: 'Düsseldorf, Allemagne',
-    start: '2012',
-    end: '2014',
-  },
-  { title: 'DA digital', company: 'Sanofi Aventis', place: 'Paris, France', start: '2011', end: '2012' },
-  {
-    title: 'Fondateur associé & DA digital',
-    company: 'Le Fauteuil',
-    place: 'Paris, France',
-    start: '2009',
-    end: '2011',
-  },
-  {
-    title: 'DA print',
-    titleNote: 'packaging',
-    company: 'CRC',
-    place: 'Paris, France',
-    start: '2007',
-    end: '2009',
+    title: 'Passions',
+    text: 'Arts (peinture, dessin), sports (tennis, wakeboard, skate, kitesurf), rencontres humaines.',
   },
 ];
