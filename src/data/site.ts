@@ -13,7 +13,7 @@ export const site = {
   phoneHref: '+33611703958',
   // Adresse complète du profil, par ex. https://www.linkedin.com/in/ton-identifiant/
   // Tant que ce champ est vide, le lien LinkedIn n'apparaît pas sur le site.
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/gr%C3%A9goire-dierendonck-6a587a4a/',
   cv: '/gregoiredierendonck-cv.pdf',
   description:
     'Grégoire Dierendonck, Lead UX / UI designer et UX Strategist à Lille : stratégie UX/UI, UX research, UX et UI design, management d’équipes design.',
@@ -42,8 +42,9 @@ export const expertises = [
   },
 ];
 
-// Références clients. `logo` : chemin d'un fichier placé dans public/logos/
-// (par ex. '/logos/promod.svg'). Sans logo, un carré gris s'affiche à la place.
+// Références clients : section retirée du site pour le moment.
+// Pour la réafficher, rajouter le bloc « Références » dans src/pages/index.astro.
+// `logo` : chemin d'un fichier placé dans public/logos/ (par ex. '/logos/promod.svg').
 export const references: { name: string; logo?: string }[] = [
   { name: 'L’Assurance Maladie' },
   { name: 'Promod' },
@@ -95,12 +96,13 @@ export const competences = [
 ];
 
 // Parcours, du plus récent au plus ancien.
+// Sans `start`/`end`, le poste s'affiche comme une activité menée « en parallèle ».
 export const experiences: {
   title: string;
   company: string;
   place: string;
-  start: string;
-  end: string;
+  start?: string;
+  end?: string;
   context: string;
   tasks: string[];
 }[] = [
@@ -120,6 +122,16 @@ export const experiences: {
       'Lead UI design : expertise ergonomie & accessibilité, création et maintenance de design systems',
       'Management : accompagnement, organisation et formation des équipes jusqu’à 5 personnes + externes',
       'Bonne compréhension des enjeux de branding et de direction artistique, et capacité à concevoir des expériences UX/UI en cohérence avec ces contraintes créatives',
+    ],
+  },
+  {
+    title: 'Formateur UX design / research',
+    company: 'Indépendant',
+    place: 'Lille',
+    context: 'Missions temporaires récurrentes, auprès d’étudiants et de professionnels.',
+    tasks: [
+      'Formateur étudiant depuis 2016 : formations UX research, UX & UI design, Figma, direction artistique digitale (Efficom Lille, ISCOM Lille, La Catho)',
+      'Formateur professionnel depuis 2022 : formations tests utilisateurs, ergonomie digitale & accessibilité, Figma avancé (Oney, Cofidis, Boulanger, indépendants)',
     ],
   },
   {
@@ -193,21 +205,4 @@ export const personnalite = [
   'Attaché aux relations humaines, empathique et aimant l’échange',
   'Passionné, en constante évolution personnelle',
   'Convaincu mais amoureux du challenge',
-];
-
-// Section « À côté » (side projects du CV)
-export const aCote = [
-  {
-    title: 'Formateur étudiant',
-    text: 'Depuis 2016. Formations UX research, UX & UI design, Figma, direction artistique digitale. Efficom Lille, ISCOM Lille, La Catho.',
-  },
-  {
-    title: 'Formateur professionnel',
-    text: 'Depuis 2022. Formations tests utilisateurs, ergonomie digitale & accessibilité, Figma avancé. Oney, Cofidis, Boulanger, indépendants.',
-  },
-  { title: 'Veille constante', text: 'IA, research, UI, UX, design et tendances graphiques.' },
-  {
-    title: 'Passions',
-    text: 'Arts (peinture, dessin), sports (tennis, wakeboard, skate, kitesurf), rencontres humaines.',
-  },
 ];
