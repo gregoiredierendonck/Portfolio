@@ -32,55 +32,27 @@ Réglage à faire une seule fois sur GitHub : **Settings › Pages › Build and
 
 ## Où modifier quoi
 
-| Je veux modifier…                                   | Fichier                                   |
-| --------------------------------------------------- | ----------------------------------------- |
-| Mes coordonnées, l'accroche de l'accueil            | `src/data/site.ts`                        |
-| Le profil et les expertises (page « À propos »)     | `src/data/site.ts`                        |
-| Une étude de cas                                    | `src/content/projets/<projet>.yaml`       |
-| Les images des études de cas                        | `src/content/projets/images/`             |
-| Mon CV                                              | `public/gregoiredierendonck-cv.pdf`       |
-| Le design (couleurs, typographies)                  | `src/styles/global.css`                   |
-| L'en-tête, la navigation, le pied de page           | `src/layouts/Base.astro`                  |
-| La page d'accueil, une étude de cas, « À propos »   | `src/pages/`                              |
+Le site est une page unique qui reprend le CV Figma « CV-2026 ».
 
-### Ajouter une étude de cas
+| Je veux modifier…                                        | Fichier                             |
+| -------------------------------------------------------- | ----------------------------------- |
+| Poste, présentation, compétences, parcours, formations   | `src/data/site.ts`                  |
+| Coordonnées, lien LinkedIn                               | `src/data/site.ts` (objet `site`)   |
+| Ma photo, le « G. » de signature                         | `src/assets/cv/`                    |
+| Mon CV en PDF                                            | `public/gregoiredierendonck-cv.pdf` |
+| Les couleurs et la typographie (Outfit)                  | `src/styles/global.css`             |
+| La mise en page                                          | `src/pages/index.astro`             |
 
-1. Dépose les images dans `src/content/projets/images/` (1000 à 2400 px de large, Astro les
-   redimensionne et les convertit automatiquement en WebP).
-2. Duplique un fichier existant de `src/content/projets/`, par exemple `delcourt.yaml`, et renomme-le.
-   Le nom du fichier devient l'adresse de la page : `mon-projet.yaml` → `/projets/mon-projet/`.
-3. Remplis les champs :
+### Études de cas (mises de côté)
 
-```yaml
-client: Nom du client
-title: Titre du projet
-order: 1            # position dans la liste de l'accueil
-draft: false        # true pour masquer le projet sans le supprimer
-cover:              # vignette sur l'accueil (format 3:2)
-  src: ./images/mon-projet-vignette.jpg
-  alt: Description de l'image
-hero:               # grande image en tête de page
-  src: ./images/mon-projet-intro.jpg
-  alt: Description de l'image
-intro: Contexte du projet.
-sections:
-  - title: Titre de la section
-    text: |
-      Premier paragraphe.
-
-      Deuxième paragraphe, avec un <a href="https://exemple.fr">lien</a> si besoin.
-    images:
-      - src: ./images/mon-projet-1.jpg
-        alt: Description de l'image
-    links:
-      - label: Voir le prototype
-        url: https://exemple.fr
-```
-
-Si un champ est mal rempli, `npm run dev` affiche une erreur qui indique le fichier et le champ concernés.
+Les huit études de cas restent dans `src/content/projets/` (textes YAML et images) avec leur
+gabarit `src/pages/projets/[slug].astro`, mais aucune page n'est générée tant que
+`showProjects` vaut `false` dans `src/data/site.ts`. Pour les réintégrer : passer `showProjects`
+à `true`, ajouter une section qui les liste sur l'accueil, adapter le style du gabarit aux
+couleurs actuelles, et faire pointer à nouveau `public/projets/*.html` vers `/projets/<projet>/`.
 
 ## Anciennes adresses
 
 Les pages `.html` de l'ancien site (Middleman, jusqu'en 2022) redirigent vers les nouvelles
-adresses grâce aux fichiers de `public/` (par exemple `public/profil.html`). L'ancien code
+vers l'accueil grâce aux fichiers de `public/` (par exemple `public/profil.html`). L'ancien code
 source reste disponible dans l'historique Git de la branche `master`.

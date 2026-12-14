@@ -9,14 +9,8 @@ interface Props {
 }
 
 const { title, description = site.description, image } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, ${site.role} à ${site.city}`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, ${site.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const path = Astro.url.pathname;
-const nav = [
-  { href: '/#projets', label: 'Projets' },
-  { href: '/a-propos/', label: 'À propos', current: path.startsWith('/a-propos') },
-  { href: '#contact', label: 'Contact' },
-];
 ---
 
 <!doctype html>
@@ -27,158 +21,17 @@ const nav = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
-    <meta name="theme-color" content="#fafbfc" />
+    <meta name="theme-color" content="#d0d5e8" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
-    <a class="skip" href="#contenu">Aller au contenu</a>
-
-    <header class="site-header wrap">
-      <a class="brand" href="/" aria-label={`${site.name}, accueil`}>
-        <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-            <path d="M25.333,14.306c0,3.417-2.333,5.167-5.792,5.167c-3.314,0-5.958-1.667-5.958-5.083c0-3.562,2.603-5.292,5.917-5.292C23.25,9.097,25.333,11.395,25.333,14.306z"></path>
-            <path d="M15.042,18.49c-1.219,0.406-1.929,1.649-1.714,2.977c0.308,1.898,2.245,2.523,4.597,2.533c2.208,0.01,2.993,0,4.159,0c2.25,0,4.792,1.292,4.792,4.208c0,3.376-3.625,4.292-7.208,4.292s-6.875-1.25-6.875-4.083c0-2.583,3.333-4.417,5.417-4.417"></path>
-            <path d="M27.208,7.931c-0.899-0.11-3.113,0.415-3.113,2.833"></path>
-          </g>
-        </svg>
-        <span>{site.name}</span>
-      </a>
-      <nav aria-label="Navigation principale">
-        <ul>
-          {
-            nav.map((item) => (
-              <li>
-                <a href={item.href} aria-current={item.current ? 'page' : undefined}>
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </header>
-
-    <main id="contenu">
-      <slot />
-    </main>
-
-    <footer class="contact" id="contact">
-      <div class="wrap">
-        <h2 class="contact-title">Un projet, une mission, une question&nbsp;?</h2>
-        <a class="contact-mail" href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}</a>
-        <div class="contact-row">
-          <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
-          <a href={site.cv} download>Télécharger mon CV (PDF)</a>
-        </div>
-        <p class="contact-foot">{site.name}, {site.role} à {site.city}</p>
-      </div>
-    </footer>
+    <slot />
   </body>
 </html>
-
-<style>
-  .site-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 1.25rem;
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .brand svg {
-    flex: none;
-    margin-left: -6px;
-  }
-
-  nav ul {
-    display: flex;
-    gap: clamp(1rem, 3vw, 2rem);
-    list-style: none;
-    padding: 0;
-  }
-
-  nav a {
-    text-decoration: none;
-    font-weight: 500;
-    padding-block: 0.4rem;
-  }
-
-  nav a:hover,
-  nav a[aria-current='page'] {
-    text-decoration: underline;
-    text-decoration-color: var(--redline);
-    text-decoration-thickness: 2px;
-  }
-
-  @media (max-width: 34rem) {
-    .brand span {
-      display: none;
-    }
-  }
-
-  .contact {
-    margin-top: clamp(5rem, 12vw, 9rem);
-    background: var(--ink);
-    color: var(--white);
-    padding-block: clamp(4rem, 10vw, 7rem) 2rem;
-  }
-
-  .contact-title {
-    font-size: var(--step-2);
-    font-weight: 500;
-    color: #c4c9d6;
-  }
-
-  .contact-mail {
-    display: inline-block;
-    margin-top: 1rem;
-    font-size: clamp(1.75rem, 5.2vw, 4rem);
-    font-weight: 650;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.12em;
-    text-decoration-color: var(--redline);
-    overflow-wrap: anywhere;
-  }
-
-  .contact-mail:hover {
-    color: #ffd2de;
-  }
-
-  .contact-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2.5rem;
-    margin-top: 2.5rem;
-    font-size: var(--step-1);
-  }
-
-  .contact-foot {
-    margin-top: clamp(4rem, 10vw, 6rem);
-    padding-top: 1.25rem;
-    border-top: 1px solid #30364a;
-    color: #9ba2b4;
-    font-size: var(--step--1);
-  }
-
-  .contact :focus-visible {
-    outline-color: #ff7a9c;
-  }
-</style>

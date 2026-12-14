@@ -1,312 +1,358 @@
 ---
-import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { site, accueil, expertises } from '../data/site';
+import { site, about, competences, personnalite, formations, experiences } from '../data/site';
+import photo from '../assets/cv/photo.png';
+import signature from '../assets/cv/signature.svg';
+import bullet from '../assets/cv/bullet.svg';
 
-const projets = (await getCollection('projets', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const og = await getImage({ src: photo, format: 'jpg', width: 418 });
 ---
 
-<Base>
-  <section class="hero wrap" aria-labelledby="nom">
-    <div class="selection" data-measure>
-      <span class="gap-cote" aria-hidden="true"><span class="spec-tag" data-gap></span></span>
-      <h1 id="nom">Grégoire<br />Dierendonck</h1>
-      <span class="select-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="spec-tag dims" aria-hidden="true" data-dims></span>
-    </div>
+<Base image={og.src}>
+  <div class="page">
+    <header class="identity">
+      <div class="portrait">
+        <Image src={photo} alt={`Portrait de ${site.name}`} widths={[418]} sizes="22rem" loading="eager" />
+        <img class="signature" src={signature.src} width="77" height="67" alt="" />
+      </div>
 
-    <div class="hero-text">
-      <p class="hero-role">{site.role} à {site.city}</p>
-      <p class="hero-pitch">{accueil.pitch}</p>
-    </div>
-  </section>
+      <div class="side-content">
+        <h1 class="name">{site.name}</h1>
 
-  <section class="work wrap" id="projets" aria-labelledby="projets-titre">
-    <h2 id="projets-titre" class="section-title">Études de cas</h2>
-    <ol class="work-list">
-      {
-        projets.map((p) => (
-          <li>
-            <a class="work-item" href={`/projets/${p.id}/`}>
-              <span class="work-visual">
-                <Image
-                  src={p.data.cover.src}
-                  alt=""
-                  widths={[480, 720, 1038]}
-                  sizes="(min-width: 60rem) 45vw, 100vw"
-                />
-                <span class="select-frame" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                </span>
-              </span>
-              <span class="work-client">{p.data.client}</span>
-              <span class="work-title">{p.data.title}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
+        <ul class="coords">
+          <li>{site.city}</li>
+          <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
 
-  <section class="skills wrap" aria-labelledby="skills-titre">
-    <h2 id="skills-titre" class="section-title">Ce que je fais</h2>
-    <ul class="skills-list">
-      {
-        expertises.map((e) => (
-          <li>
-            <h3>
-              <a href={`/a-propos/#${e.id}`}>{e.name}</a>
-            </h3>
-            <p>{e.short}</p>
-          </li>
-        ))
-      }
-    </ul>
-    <a class="button" href="/a-propos/">Découvrir mon profil et ma méthode</a>
-  </section>
+        <div class="actions">
+          <a class="button button--solid" href={site.cv} download>Télécharger mon CV (PDF)</a>
+          {
+            site.linkedin && (
+              <a class="button" href={site.linkedin} rel="me noopener" target="_blank">
+                Mon profil LinkedIn<span class="visually-hidden"> (nouvel onglet)</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </header>
+
+    <aside class="extra" aria-label="Personnalité et formations">
+      <div class="side-content">
+        <section aria-labelledby="personnalite">
+          <h2 id="personnalite" class="sub-title">Personnalité</h2>
+          <ul class="bullets">{personnalite.map((p) => <li>{p}</li>)}</ul>
+        </section>
+
+        <section aria-labelledby="formations">
+          <h2 id="formations" class="sub-title">Formations</h2>
+          <ul class="bullets">
+            {
+              formations.map((f) => (
+                <li>
+                  {f.school}
+                  {f.detail && ` (${f.detail})`} – {f.place} – {f.diploma}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+    </aside>
+
+    <footer class="footer">
+      <p>
+        {site.name}, {site.role}. <a href={`mailto:${site.email}`}>Me contacter</a>
+      </p>
+    </footer>
+
+    <main class="main">
+      <section class="block" aria-labelledby="poste">
+        <h2 id="poste" class="section-title">{site.role}</h2>
+        <div class="about">{about.map((p) => <p>{p}</p>)}</div>
+      </section>
+
+      <section class="block" aria-labelledby="competences">
+        <h2 id="competences" class="section-title">Compétences</h2>
+        <ul class="skills">
+          {
+            competences.map((c) => (
+              <li>
+                <span class="skill-title">{c.title}</span>
+                {c.detail && <span class="skill-detail">{c.detail}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="experience">
+        <h2 id="experience" class="section-title">Expérience professionnelle</h2>
+        <ol class="timeline">
+          {
+            experiences.map((e, i) => (
+              <li class="exp">
+                <div class="rail">
+                  {e.start ? (
+                    <p class="years">
+                      <span class="visually-hidden">De {e.start} à </span>
+                      <span>{e.end}</span>
+                      <span aria-hidden="true">{e.start}</span>
+                    </p>
+                  ) : (
+                    <img class="dot" src={bullet.src} width="7" height="16" alt="" />
+                  )}
+                  {i < experiences.length - 1 && <span class="line" />}
+                </div>
+                <div class="exp-body">
+                  <h3 class="exp-title">
+                    {e.title}
+                    {e.titleNote && <span class="exp-title-note"> ({e.titleNote})</span>}
+                  </h3>
+                  <p>
+                    {e.company} ({e.place})
+                  </p>
+                  {e.note && <p class="exp-note">{e.note}</p>}
+                  {e.tasks && <ul class="bullets tasks">{e.tasks.map((t) => <li>{t}</li>)}</ul>}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+    </main>
+  </div>
 </Base>
 
-<script>
-  // Affiche les dimensions réelles du titre, comme dans un outil de maquettage.
-  const box = document.querySelector<HTMLElement>('[data-measure]');
-  const h1 = box?.querySelector('h1');
-  const dims = box?.querySelector<HTMLElement>('[data-dims]');
-  const gap = box?.querySelector<HTMLElement>('[data-gap]');
-  if (box && h1 && dims && gap) {
-    const update = () => {
-      const r = h1.getBoundingClientRect();
-      dims.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`;
-      gap.textContent = `${Math.round(r.left)}`;
-      box.style.setProperty('--gap', `${r.left}px`);
-      // La cote n'a de sens que s'il y a assez de place pour l'afficher
-      gap.parentElement!.style.visibility = r.left < 96 ? 'hidden' : '';
-    };
-    update();
-    new ResizeObserver(update).observe(h1);
-    document.fonts?.ready.then(update);
-  }
-</script>
-
 <style>
-  .hero {
-    padding-block: clamp(3.5rem, 11vw, 8rem) clamp(4rem, 10vw, 7rem);
-  }
-
-  .selection {
-    position: relative;
-    width: fit-content;
-    max-width: 100%;
-  }
-
-  h1 {
-    font-size: clamp(3.1rem, 12.4vw, 10rem);
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 0.9;
-    padding-bottom: 0.06em;
-  }
-
-  .selection .select-frame {
-    inset: -10px -14px;
-    animation: draw 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.2s both;
-  }
-
-  .selection .select-frame > i {
-    animation: appear 0.2s ease-out 0.85s both;
-  }
-
-  .dims {
-    position: absolute;
-    top: calc(100% + 18px);
-    left: 50%;
-    translate: -50% 0;
-    animation: appear 0.25s ease-out 0.95s both;
-  }
-
-  /* Cote entre le bord de la fenêtre et le titre */
-  .gap-cote {
-    position: absolute;
-    top: 50%;
-    right: calc(100% + 14px);
-    width: calc(var(--gap, 3rem) - 14px);
-    height: 1px;
-    background: var(--redline);
-    animation: appear 0.25s ease-out 1.05s both;
-  }
-
-  .gap-cote::before,
-  .gap-cote::after {
-    content: '';
-    position: absolute;
-    top: -5px;
-    height: 11px;
-    width: 1.5px;
-    background: var(--redline);
-  }
-
-  .gap-cote::before { left: 0; }
-  .gap-cote::after { right: 0; }
-
-  .gap-cote .spec-tag {
-    position: absolute;
-    left: 50%;
-    bottom: 6px;
-    translate: -50% 0;
-  }
-
-  @media (max-width: 40rem) {
-    .gap-cote { display: none; }
-  }
-
-  @keyframes draw {
-    from { clip-path: inset(0 100% 100% 0); }
-    to { clip-path: inset(-12px -12px -12px -12px); }
-  }
-
-  @keyframes appear {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  .hero-text {
-    margin-top: clamp(3.5rem, 8vw, 5rem);
+  /* Mobile : identité, contenu principal, puis personnalité et formations.
+     Ordinateur : colonne « Light » à gauche (comme sur le CV), contenu à droite. */
+  .page {
     display: grid;
-    gap: 0.75rem;
-    max-width: 34rem;
+    grid-template-areas: 'identity' 'main' 'extra' 'footer';
+    min-height: 100vh;
   }
 
-  .hero-role {
-    font-weight: 600;
-    font-size: var(--step-1);
-  }
+  .identity { grid-area: identity; background: var(--light); }
+  .main { grid-area: main; }
+  .extra { grid-area: extra; background: var(--light); padding-bottom: 3rem; }
 
-  .hero-pitch {
-    font-family: var(--serif);
-    font-size: var(--step-1);
-    line-height: 1.5;
-    color: #3a4052;
-  }
-
-  .section-title {
-    font-size: var(--step-3);
-    padding-bottom: 1rem;
-    border-bottom: 1.5px solid var(--ink);
-  }
-
-  /* Liste des projets : grille asymétrique */
-  .work-list {
-    list-style: none;
-    padding: 0;
-    margin-top: 2.5rem;
-    display: grid;
-    gap: 3.5rem 2rem;
-  }
-
-  @media (min-width: 48rem) {
-    .work-list {
-      grid-template-columns: repeat(12, 1fr);
-      row-gap: 5rem;
+  @media (min-width: 56rem) {
+    .page {
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas: 'identity main' 'extra main' 'extra footer';
+      background: linear-gradient(to right, var(--light) var(--sidebar), var(--white) var(--sidebar));
     }
-    .work-list > li:nth-child(4n + 1) { grid-column: 1 / span 7; }
-    .work-list > li:nth-child(4n + 2) { grid-column: 9 / span 4; margin-top: 7rem; }
-    .work-list > li:nth-child(4n + 3) { grid-column: 1 / span 5; margin-top: -3rem; }
-    .work-list > li:nth-child(4n + 4) { grid-column: 7 / span 6; margin-top: 4rem; }
+    .identity { position: relative; z-index: 1; }
+    .extra { padding-top: 1.75rem; }
   }
 
-  .work-item {
-    display: grid;
-    gap: 0.35rem;
-    text-decoration: none;
-  }
-
-  .work-item:focus-visible {
-    outline: none;
-  }
-
-  .work-visual {
+  .portrait {
     position: relative;
-    display: block;
-    margin-bottom: 0.9rem;
-    background: var(--grid);
   }
 
-  .work-visual img {
+  .portrait img:first-child {
     width: 100%;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 209 / 212;
     object-fit: cover;
   }
 
-  .work-visual .select-frame {
-    opacity: 0;
-    transition: opacity 0.15s;
-  }
-
-  .work-item:hover .select-frame,
-  .work-item:focus-visible .select-frame {
-    opacity: 1;
-  }
-
-  .work-client {
-    color: var(--slate);
-    font-size: var(--step--1);
-    font-weight: 500;
-  }
-
-  .work-title {
-    font-size: var(--step-1);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.2;
-  }
-
-  .work-item:hover .work-title,
-  .work-item:focus-visible .work-title {
-    text-decoration: underline;
-    text-decoration-color: var(--redline);
-    text-decoration-thickness: 2px;
-  }
-
-  /* Expertises */
-  .skills {
-    margin-top: clamp(6rem, 14vw, 10rem);
-  }
-
-  .skills-list {
-    list-style: none;
-    padding: 0;
-    margin-block: 2.5rem 3rem;
-    display: grid;
-    gap: 2.5rem;
-  }
-
-  @media (min-width: 48rem) {
-    .skills-list {
-      grid-template-columns: repeat(3, 1fr);
+  @media (max-width: 55.99rem) {
+    .portrait img:first-child {
+      max-height: 26rem;
+      object-position: 50% 30%;
     }
   }
 
-  .skills-list h3 {
-    font-size: var(--step-2);
-    margin-bottom: 0.75rem;
+  /* Le « G. » chevauche le bas de la photo, comme sur le CV (left 159/209, top 171/212) */
+  .signature {
+    position: absolute;
+    right: 1rem;
+    top: calc(100% - 2.6rem);
+    width: 5.5rem;
+    height: auto;
   }
 
-  .skills-list h3 a {
+  @media (min-width: 56rem) {
+    .signature {
+      right: auto;
+      left: 76%;
+      width: clamp(4.5rem, 30%, 6.5rem);
+    }
+  }
+
+  .side-content {
+    display: grid;
+    gap: 1.75rem;
+    padding: 1.75rem clamp(1.5rem, 2.5vw, 2rem) 0;
+  }
+
+  .identity .side-content {
+    padding-bottom: 2.5rem;
+  }
+
+  @media (min-width: 56rem) {
+    .identity .side-content {
+      padding-bottom: 0;
+    }
+  }
+
+  .name {
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-transform: uppercase;
+    max-width: 10ch;
+  }
+
+  .coords {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+    margin-top: -0.75rem;
+  }
+
+  .coords a {
     text-decoration: none;
+    overflow-wrap: anywhere;
   }
 
-  .skills-list h3 a:hover {
+  .coords a:hover {
     text-decoration: underline;
-    text-decoration-color: var(--redline);
   }
 
-  .skills-list p {
-    color: #3a4052;
-    max-width: 22rem;
+  .actions {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+
+  .extra .bullets {
+    font-size: 0.975rem;
+  }
+
+  /* Contenu principal */
+  .main {
+    padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 2rem;
+    max-width: 52rem;
+    display: grid;
+    gap: clamp(2.75rem, 6vw, 3.75rem);
+    align-content: start;
+  }
+
+  .about {
+    display: grid;
+    gap: 1rem;
+    color: var(--middle);
+    font-size: 1.15rem;
+    line-height: 1.55;
+    max-width: 38em;
+  }
+
+  .skills {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .skills {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .skills li {
+    align-content: start;
+    padding: 0.9rem 1.1rem;
+    background: var(--light);
+    border-radius: 0.6rem;
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .skill-title {
+    font-weight: 600;
+  }
+
+  .skill-detail {
+    font-size: 0.95rem;
+  }
+
+  /* Frise chronologique */
+  .timeline {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .years {
+    display: grid;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.35;
+    padding-bottom: 0.3rem;
+  }
+
+  .dot {
+    width: 0.65rem;
+    height: auto;
+  }
+
+  .line {
+    flex: 1;
+    width: 1px;
+    min-height: 0.75rem;
+    background: var(--navy);
+  }
+
+  .exp-body {
+    padding-bottom: 1.6rem;
+  }
+
+  .exp-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .exp-title-note {
+    font-weight: 400;
+    font-size: 1rem;
+  }
+
+  .exp-note {
+    color: var(--middle);
+  }
+
+  .tasks {
+    margin-top: 0.7rem;
+  }
+
+  .footer {
+    grid-area: footer;
+    margin: 0 var(--gutter);
+    padding-block: 1.5rem 2rem;
+    max-width: calc(52rem - 2 * var(--gutter));
+    border-top: 1px solid var(--light);
+    font-size: 0.9rem;
+    color: var(--middle);
   }
 </style>
